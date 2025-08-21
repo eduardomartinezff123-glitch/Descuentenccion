@@ -1,0 +1,427 @@
+/* ===== Reset mínimo ===== */
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+img{max-width:100%;display:block}
+
+/* Permite que el navegador adapte scrollbars/form-controls */
+:root{ color-scheme: light; }
+
+/* ===== Paleta (claro vibrante) ===== */
+:root{
+  /* base */
+  --bg:#f6f9ff;
+  --surface:#ffffff;
+  --surface-2:#f3f7ff;
+  --border:#e6edf8;
+  --shadow:0 10px 26px rgba(0,0,0,.06);
+
+  /* radios/espacios compactos */
+  --radius:14px;
+  --round: 12px;
+  --space: clamp(10px, 1vw, 16px);
+
+  /* texto */
+  --text:#0b1220;
+  --muted:#6b7280;
+
+  /* primario (UI global) */
+  --primary:#2563eb;
+  --primary-soft:rgba(37,99,235,.10);
+
+  /* acento por tienda (SOLO para el logo de la tienda) */
+  --accent:#56212f;
+  --accent-2:#876d5b;
+
+  /* alturas mínimas compactas (objetivos táctiles ~36px) */
+  --hit: 36px;
+  --pad-v: 8px;
+  --pad-h: 10px;
+
+  /* tipografía compacta */
+  --fs-xs:.82rem;
+  --fs-sm:.9rem;
+  --fs-md:1rem;
+}
+
+/* Tipografía/espaciado fluidos */
+html{
+  /* base entre 14.5–16px aprox según viewport */
+  font-size: clamp(14.5px, 0.8vw + 11px, 16px);
+}
+
+/* Fondo con toques suaves */
+body{
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+  background:
+    radial-gradient(900px 500px at 10% -10%, rgba(37,99,235,.07), transparent 60%),
+    radial-gradient(900px 500px at 110% -10%, rgba(236,72,153,.05), transparent 60%),
+    var(--bg);
+  color:var(--text);
+  line-height:1.45;
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+
+/* Transiciones */
+:root, body, header, nav, .panel, .prod, .submenu, .menu-search,
+.menu-search input, .menu-search select, .menu-search button,
+.menu>li>button, .store-meta a, #themeToggle,
+.filters-popover, .filters-popover select, .filters-popover input {
+  transition: background-color .22s ease, color .22s ease, border-color .22s ease, box-shadow .18s ease, opacity .18s ease;
+}
+
+/* ===== Header ===== */
+header{
+  position:sticky; top:0; z-index:40;
+  backdrop-filter:saturate(120%) blur(6px);
+  background:color-mix(in oklab, var(--surface), transparent 25%);
+  border-bottom:1px solid var(--border);
+  padding-top: env(safe-area-inset-top);
+}
+.container{
+  max-width:1100px;
+  margin:0 auto;
+  padding:12px clamp(12px, 3.5vw, 20px);
+}
+.brand{display:flex;align-items:center;gap:10px}
+
+/* Logo header (no usa accent por tienda) */
+.logo{
+  width:38px;height:38px;border-radius:50%;
+  display:grid;place-items:center;font-weight:800;color:#fff;
+  background:linear-gradient(135deg,var(--primary),#60a5fa);
+  box-shadow:inset 0 0 10px rgba(0,0,0,.14);
+  font-size: .95rem;
+}
+.title{font-weight:800;letter-spacing:.2px;font-size:1.02rem}
+.subtitle{color:var(--muted);font-size:var(--fs-sm)}
+
+/* Toggle tema (compacto) */
+#themeToggle{
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  cursor:pointer;
+  border-radius:10px;
+  padding:6px 10px;
+  min-height:var(--hit);
+  font-size: var(--fs-sm);
+}
+
+/* ===== Nav / Menú ===== */
+nav{
+  margin-top:10px;
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  background:var(--surface);
+  box-shadow:var(--shadow);
+  overflow:visible;
+}
+.menu-search{
+  position: relative;
+  display:flex;gap:6px;align-items:center;flex-wrap:wrap;
+  padding:8px;border-bottom:1px dashed var(--border);
+  background:var(--surface-2);border-radius:14px 14px 0 0;
+}
+.menu-search input{
+  flex:1 1 220px;
+  padding:7px 10px;border-radius:10px;border:1px solid var(--border);
+  background:var(--surface);color:var(--text);outline:none;
+  min-height:var(--hit);
+  font-size: var(--fs-sm);
+}
+.menu-search select{
+  padding:7px 10px;border:1px solid var(--border);border-radius:10px;
+  background:var(--surface);color:var(--text);
+  min-height:var(--hit);
+  font-size: var(--fs-sm);
+}
+.menu-search button{
+  padding:7px 10px;border-radius:10px;border:1px solid var(--border);
+  background:var(--surface);color:var(--text);cursor:pointer;
+  min-height:var(--hit);
+  font-size: var(--fs-sm);
+}
+.menu-search input::placeholder{ color: var(--muted); opacity:.85; }
+.menu-search input:focus,
+.menu-search select:focus,
+.menu-search button:focus,
+#themeToggle:focus{
+  outline:none;
+  box-shadow:0 0 0 3px var(--primary-soft);
+  border-color:var(--primary);
+}
+
+/* Filtros - botón y popover (COMPACTO) */
+.filter-toggle{
+  font-weight:700;
+}
+.filters-popover{
+  position:absolute;
+  right:8px;
+  top:calc(100% + 6px);
+  min-width: min(480px, 96vw);
+  background: var(--surface);
+  border:1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 10px;
+  display: none;
+  z-index: 60;
+}
+.filters-popover.open{ display:block; }
+.filters-grid{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.filters-popover .f-group{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+}
+.filters-popover label,
+.filters-popover .f-label{
+  font-size: var(--fs-sm);
+  color: var(--text);
+  font-weight:700;
+}
+.filters-popover select,
+.filters-popover input{
+  background: var(--surface);
+  color: var(--text);
+  border:1px solid var(--border);
+  border-radius: 8px;
+  padding:7px 10px;
+  min-height: var(--hit);
+  font-size: var(--fs-sm);
+}
+.filters-popover .f-services{
+  border:1px dashed var(--border);
+  border-radius: 8px;
+  padding:8px 10px;
+  gap:6px;
+}
+.filters-popover .f-services > label{
+  font-weight:600;
+  display:flex; align-items:center; gap:8px;
+  color: var(--muted);
+  font-size: var(--fs-sm);
+}
+.filters-actions{
+  display:flex; gap:8px; justify-content:flex-end; margin-top:8px;
+}
+.filters-actions .btn-primary{
+  background: var(--primary);
+  color: #fff;
+  border:1px solid color-mix(in oklab, var(--primary), #000 15%);
+  padding:8px 10px; border-radius:8px; cursor:pointer;
+  min-height: var(--hit);
+  font-size: var(--fs-sm);
+}
+.filters-actions .btn-secondary{
+  background: var(--surface);
+  color: var(--text);
+  border:1px solid var(--border);
+  padding:8px 10px; border-radius:8px; cursor:pointer;
+  min-height: var(--hit);
+  font-size: var(--fs-sm);
+}
+
+/* Menú categorías/submenús */
+.menu{
+  display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:8px;
+}
+.menu>li{
+  position:relative;border-radius:var(--round);
+  background:var(--surface-2);
+  border:1px solid var(--border);
+}
+.menu>li>button{
+  all:unset;cursor:pointer;font-weight:700;color:var(--text);
+  padding:8px 10px;display:flex;gap:8px;align-items:center;
+  min-height:var(--hit);
+  font-size: var(--fs-sm);
+}
+.menu>li>button:hover{background:var(--primary-soft);border-radius:var(--round)}
+.menu>li>button .pill{
+  font-size:var(--fs-xs);padding:2px 8px;border-radius:999px;
+  border:1px dashed var(--border);color:var(--muted);
+}
+.caret{opacity:.7;font-size:.9em}
+
+.submenu{
+  position:absolute;left:0;top:calc(100% + 6px);min-width:260px;z-index:50;
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--round);box-shadow:var(--shadow);
+  padding:6px;display:none;
+}
+.menu>li.open>.submenu{display:block}
+.submenu a{
+  display:flex;align-items:center;gap:8px;padding:7px 8px;border-radius:10px;
+  color:var(--text);text-decoration:none; min-height:var(--hit);
+  font-size: var(--fs-sm);
+}
+.submenu a:hover{background:var(--primary-soft)}
+
+/* ===== Grid / Panel ===== */
+.grid{
+  display:grid;
+  grid-template-columns: 1fr;
+  gap:14px;
+  margin-top:14px
+}
+.panel{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  box-shadow:var(--shadow);padding:12px;
+}
+.muted{color:var(--muted);font-size:var(--fs-sm)}
+#panelDetalle{ scroll-margin-top: 68px; }
+
+/* ===== Ficha negocio ===== */
+.store-head{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+
+/* SOLO aquí usamos el ACENTO por tienda */
+.store-logo{
+  width:70px;height:70px;border-radius:12px;display:grid;place-items:center;
+  font-weight:800;color:#fff;border:1px solid var(--border);overflow:hidden;
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));
+  font-size: .95rem;
+}
+
+.badge{
+  display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;
+  font-size:var(--fs-xs);font-weight:800;color:#fff;
+  background:var(--primary);
+}
+.store-meta{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 2px;color:var(--muted);font-size:var(--fs-sm)}
+.store-meta a{
+  color:var(--primary);
+  text-decoration:none;
+  border-bottom:1px dashed transparent
+}
+.store-meta a:hover{border-bottom-color:var(--primary)}
+
+/* ===== Productos ===== */
+.products{
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap:10px;
+  margin-top:8px
+}
+.prod{
+  border:1px solid var(--border);border-radius:12px;background:var(--surface);padding:10px;
+  transition:transform .08s ease, box-shadow .18s ease, background-color .22s ease;
+}
+.prod:hover{transform:translateY(-1px);box-shadow:0 10px 18px rgba(0,0,0,.07)}
+.prod h4{margin:2px 0 6px;font-size:.98rem}
+.price{display:flex;align-items:baseline;gap:8px;font-variant-numeric:tabular-nums}
+.price .old{color:var(--muted);text-decoration:line-through}
+.price .new{color:var(--primary);font-weight:800}
+.off{
+  margin-left:auto;font-size:var(--fs-xs);font-weight:800;color:#fff;
+  background:var(--primary);
+  border-radius:999px;padding:2px 8px;border:1px solid rgba(0,0,0,.05)
+}
+
+/* Etiquetas / chips (detail.js) */
+.badge, .tag, .chip{user-select:none}
+
+/* ===== Tema oscuro ===== */
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --bg:#0b1020;
+  --surface:#111827;
+  --surface-2:#0f172a;
+  --border:#1f2937;
+  --text:#e5e7eb;
+  --muted:#94a3b8;
+  --primary:#60a5fa;
+  --primary-soft:rgba(96,165,250,.16);
+}
+:root[data-theme="dark"] body{
+  background:
+    radial-gradient(900px 500px at 10% -10%, rgba(96,165,250,.16), transparent 60%),
+    radial-gradient(900px 500px at 110% -10%, rgba(244,114,182,.11), transparent 60%),
+    var(--bg);
+}
+
+/* ===== Horarios (accordion) ===== */
+.schedule .sch-group{
+  border:1px solid var(--border);
+  border-radius:10px;
+  background:var(--surface);
+}
+.schedule .sch-title{
+  cursor:pointer;
+  display:flex; align-items:center; gap:8px;
+  padding:8px 10px; font-weight:800; color:var(--text);
+  min-height: var(--hit);
+  font-size: var(--fs-sm);
+}
+.schedule .sch-list{ padding:6px 8px 8px; }
+.sch-item{
+  border:1px solid var(--border);
+  border-radius:10px;
+  background:var(--surface-2);
+  margin-top:6px;
+}
+.sch-item > summary{
+  cursor:pointer;
+  list-style:none;
+  display:flex; align-items:center; justify-content:space-between; gap:8px;
+  padding:8px 10px;
+  color:var(--text);
+  min-height:var(--hit);
+  font-size: var(--fs-sm);
+}
+.sch-item > summary::-webkit-details-marker{ display:none; }
+.sch-item[open]{ background: var(--surface); box-shadow: 0 4px 14px rgba(0,0,0,.06); }
+.sch-day{ font-weight:700; }
+.sch-time{ color:var(--text); }
+.sch-time.is-closed{ color: var(--muted); opacity:.85; text-decoration: line-through; }
+.sch-body{ padding: 0 10px 10px; font-size: var(--fs-sm); }
+.sch-item > summary:hover{ background: var(--primary-soft); border-radius: 10px; }
+.sch-item > summary:focus{ outline:none; box-shadow: 0 0 0 3px var(--primary-soft); }
+.sch-item, .sch-item > summary, .sch-body{
+  transition: background-color .22s ease, color .22s ease, border-color .22s ease, box-shadow .18s ease;
+}
+
+/* Flechas (horarios) */
+.schedule .sch-group > summary{ position: relative; padding-right: 30px; }
+.schedule .sch-group > summary::after{
+  content:"▸"; position:absolute; right:10px; top:50%;
+  transform:translateY(-50%) rotate(0deg);
+  font-size:.95rem; color:var(--muted); opacity:.9;
+  transition:transform .18s ease, color .18s ease, opacity .18s ease;
+}
+.schedule .sch-group[open] > summary::after{
+  transform:translateY(-50%) rotate(90deg); color:var(--text); opacity:1;
+}
+
+/* ===== Responsividad ===== */
+@media (max-width: 900px){
+  .submenu{
+    position: static;
+    display: none;
+    min-width: 100%;
+    margin-top: 6px;
+    box-shadow: none;
+    border-radius: var(--round);
+  }
+  .menu>li.open>.submenu{ display:block; }
+  .menu{ gap:8px; }
+  .menu>li{ flex:1 1 100%; }
+}
+
+@media (max-width: 640px){
+  .container{ padding-left: var(--space); padding-right: var(--space); }
+  .brand{ gap:8px; }
+  .logo{ width:34px; height:34px; font-size:.85rem; }
+  .title{ font-size:1rem; }
+  .subtitle{ font-size:.88rem; }
+  .menu-search{ gap:8px; }
+}
+
+@media (min-width: 1200px){
+  .container{ max-width: 1200px; }
+}
